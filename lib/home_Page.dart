@@ -250,46 +250,44 @@ class _TravelHomePageState extends State<TravelHomePage>
                 ),
 
                 // rating badge
+                // rating badge (rounded & attached to card)
                 Positioned(
-                  top: 12,
+                  top: 0,
                   left: 0,
                   right: 0,
                   child: Center(
-                    child: ClipPath(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 18, vertical: 9),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF2E3A66),
-                          boxShadow: [
-                            BoxShadow(
-                              color:
-                              const Color(0xFF00E5FF).withOpacity(0.25),
-                              blurRadius: 6,
-                              offset: const Offset(0, 3),
+                    child: Container(
+                      width: 110, // 👈 FIXED WIDTH to keep sides straight
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF2E3A66),
+                        borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(18), // 👈 Small bottom round
+                          bottomRight: Radius.circular(18),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          Icon(Icons.star, size: 16, color: Color(0xFF00F0FF)),
+                          SizedBox(width: 6),
+                          Text(
+                            "4.1 (1,648)",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
                             ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Icon(Icons.star,
-                                size: 16, color: Color(0xFF00F0FF)),
-                            SizedBox(width: 8),
-                            Text(
-                              "4.1 (1,648)",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 14,
-                              ),
-                            )
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
+
+
+
+
 
                 // heart
                 Positioned(

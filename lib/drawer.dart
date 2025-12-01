@@ -19,7 +19,7 @@ class GlassMenuDrawer extends StatelessWidget {
       ),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 26),
+          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 26),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -33,7 +33,7 @@ class GlassMenuDrawer extends StatelessWidget {
                       Text("Alice Portman",
                           style: TextStyle(
                               color: Colors.white,
-                              fontSize: 17,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600)),
                       Text("Show Profile",
                           style: TextStyle(color: Colors.white38, fontSize: 13)),
@@ -48,7 +48,7 @@ class GlassMenuDrawer extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.close,
-                        color: Colors.white38, size: 18),
+                        color: Colors.white38, size: 19),
                   ),
                 ],
               ),
@@ -67,7 +67,7 @@ class GlassMenuDrawer extends StatelessWidget {
               _sectionTitle("More"),
               _menuSwitchTile(Icons.dark_mode, "Dark Mode", true),
               _menuTile(Icons.refresh, "Update"),
-              const SizedBox(height: 36),
+              const SizedBox(height: 30),
             ],
           ),
         ),
@@ -120,7 +120,7 @@ class GlassMenuDrawer extends StatelessWidget {
   Widget _menuTile(IconData icon, String title,
       {Widget? trailing, bool isSelected = false}) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      margin: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         gradient: isSelected
@@ -139,28 +139,35 @@ class GlassMenuDrawer extends StatelessWidget {
                 size: 20, color: Colors.white38),
       ),
     );
-  }
+  }Widget _menuSwitchTile(IconData icon, String title, bool value) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ListTile(
+        leading: _iconBadge(icon),
 
-  Widget _menuSwitchTile(IconData icon, String title, bool value) {
-    return Row(
-      children: [
-        _iconBadge(icon),
-        const SizedBox(width: 14),
-        Expanded(
-            child:
-            Text(title, style: const TextStyle(color: Colors.white))),
-        Container(
-          width: 52,
-          height: 28,
+        title: Text(
+          title,
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+
+        // TRAILING → Toggle Button (aligned like arrow icon)
+        trailing: Container(
+          width: 48,
+          height: 26,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: const Color(0xFF0F1726),
+            color: const Color(0xFF1A2333),
+            border: Border.all(color: Colors.white24, width: 1),
           ),
           child: Align(
-            alignment: Alignment.centerRight,
+            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
             child: Container(
               width: 22,
               height: 22,
+              margin: const EdgeInsets.symmetric(horizontal: 3),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
@@ -169,10 +176,11 @@ class GlassMenuDrawer extends StatelessWidget {
               ),
             ),
           ),
-        )
-      ],
+        ),
+      ),
     );
   }
+
 
   Widget _sectionTitle(String title) {
     return Padding(
